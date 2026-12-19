@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed & Aya | Wedding Invitation</title>
+<meta name="claude:search" content="A bilingual (English and Arabic) single-page digital wedding invitation for Ahmed and Aya. It has falling autumn leaves, a couple photo that is revealed by opening curtains, a January 2027 calendar, a live countdown, an add-to-calendar button and a directions button. Styled in burgundy, olive and warm earth tones like an autumn forest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Italiana&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth: #D7CAB7;
+    --olive: #71774B;
+    --kelp: #383C23;
+    --pink: #85383E;
+    --burgundy: #3E0911;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --display: "Italiana", "Cormorant Garamond", serif;
+  }
+  body.ar {
+    --serif: "Amiri", "Times New Roman", serif;
+    --display: "Aref Ruqaa", "Amiri", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--serif);
+    background: var(--earth);
+    color: var(--burgundy);
+    font-size: 20px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  section { position: relative; padding: 96px 24px; text-align: center; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .kicker { letter-spacing: .3em; text-transform: uppercase; font-size: 14px; font-weight: 500; opacity: .8; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 8vw, 54px); line-height: 1.15; margin: 10px 0 18px; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px auto; color: var(--pink); }
+  .divider::before, .divider::after { content: ""; width: 70px; height: 1px; background: currentColor; opacity: .6; }
+  .divider svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* language toggle */
+  #lang {
+    position: absolute; top: 34px; inset-inline-end: 34px; z-index: 20;
+    background: rgba(62, 9, 17, .75); color: var(--earth);
+    border: 1px solid rgba(215, 202, 183, .5); border-radius: 999px;
+    padding: 6px 16px; font-family: inherit; font-size: 16px; cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  #lang:hover { background: var(--pink); }
+
+  /* arabic adjustments: no letter spacing, no uppercase, no italics */
+  body.ar .kicker, body.ar .hero-date, body.ar .scroll-cue, body.ar .tile small, body.ar .btn { letter-spacing: 0; text-transform: none; }
+  body.ar .kicker { font-size: 18px; }
+  body.ar .scroll-cue, body.ar .tile small { font-size: 16px; }
+  body.ar .hero-sub, body.ar #invite .text, body.ar .big-time, body.ar .venue-card .v2, body.ar #closing .with, body.ar .done { font-style: normal; }
+  body.ar #invite .text { font-size: 26px; }
+
+  /* reveal on scroll */
+  .rise { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+  .rise.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<style>
+  #hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, #5a1620 0%, var(--burgundy) 55%, #240509 100%);
+    color: var(--earth); overflow: hidden;
+  }
+  #leaves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #hero .inner { position: relative; z-index: 2; }
+  .frame-line { position: absolute; inset: 18px; border: 1px solid rgba(215, 202, 183, .35); pointer-events: none; z-index: 1; }
+  .names { font-family: var(--display); font-weight: 400; line-height: 1; margin: 26px 0 22px; }
+  .names .n { display: block; font-size: clamp(64px, 17vw, 120px); }
+  .names .amp { display: block; font-size: clamp(36px, 9vw, 54px); color: #d9a0a6; margin: 6px 0; font-style: normal; font-weight: 500; font-family: "Cormorant Garamond", Georgia, serif; }
+  body.ar .names .amp { font-family: "Amiri", serif; font-style: normal; }
+  .names .n span { display: inline-block; opacity: 0; transform: translateY(24px); animation: letter .9s ease forwards; }
+  @keyframes letter { to { opacity: 1; transform: none; } }
+  .hero-sub { font-size: 22px; font-style: italic; opacity: .9; }
+  .hero-date { margin-top: 28px; letter-spacing: .35em; font-size: 18px; direction: ltr; unicode-bidi: isolate; }
+  body.ar .hero-date { font-size: 24px; }
+  .scroll-cue { position: absolute; bottom: 34px; left: 0; right: 0; z-index: 2; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
+  .scroll-cue::after { content: ""; display: block; width: 1px; height: 34px; background: var(--earth); margin: 10px auto 0; animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+</style>
+<section id="hero">
+  <canvas id="leaves"></canvas>
+  <div class="frame-line"></div>
+  <button id="lang" type="button">العربية</button>
+  <div class="inner">
+    <div class="kicker" data-i="hero_kicker">Wedding Invitation</div>
+    <h1 class="names">
+      <span class="n" id="n1"></span>
+      <span class="amp" id="amp">&amp;</span>
+      <span class="n" id="n2"></span>
+    </h1>
+    <div class="hero-sub" data-i="hero_sub">are getting married</div>
+    <div class="hero-date" id="heroDate"></div>
+  </div>
+  <div class="scroll-cue" data-i="scroll">Scroll</div>
+</section>
+
+<!-- INVITE + PHOTO -->
+<style>
+  #invite { background: var(--earth); }
+  #invite .text { font-size: 24px; font-style: italic; max-width: 520px; margin: 0 auto; }
+  .arch-wrap { margin: 56px auto 0; width: min(340px, 82vw); }
+  .arch {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 0 0 7px var(--earth), 0 0 0 8px var(--pink), 0 24px 50px rgba(62, 9, 17, .35);
+    background: var(--burgundy);
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.12); transition: transform 3.5s ease; }
+  .arch.in img { transform: scale(1); }
+  .curtain { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, var(--burgundy), #5a1620); z-index: 2; transition: transform 2.2s cubic-bezier(.7, 0, .2, 1) .3s; }
+  .curtain.l { left: 0; border-right: 1px solid rgba(215, 202, 183, .3); }
+  .curtain.r { right: 0; border-left: 1px solid rgba(215, 202, 183, .3); background: linear-gradient(270deg, var(--burgundy), #5a1620); }
+  .arch.in .curtain.l { transform: translateX(-101%); }
+  .arch.in .curtain.r { transform: translateX(101%); }
+  .caption { margin-top: 26px; font-family: var(--display); font-size: 30px; color: var(--pink); }
+</style>
+<section id="invite">
+  <div class="wrap">
+    <div class="kicker rise" data-i="invite_kicker">Together with joy in our hearts</div>
+    <div class="divider rise"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 10 7-4 1-7 3-10 13-3-10-6-12-10-13 4-1 7-3 10-7z"/></svg></div>
+    <p class="text rise" data-i="invite_text">We invite you to celebrate the beginning of our forever. Your presence will make our day complete.</p>
+    <div class="arch-wrap rise">
+      <div class="arch" id="arch">
+        <img src="couple.jpg" alt="Ahmed and Aya" loading="eager">
+        <div class="curtain l"></div>
+        <div class="curtain r"></div>
+      </div>
+      <div class="caption" id="caption"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATE + COUNTDOWN -->
+<style>
+  #date { background: var(--kelp); color: var(--earth); }
+  #date h2 { color: var(--earth); }
+  #date .divider { color: #c98a90; }
+  .big-date { font-size: 26px; letter-spacing: .08em; }
+  .big-time { font-size: 22px; font-style: italic; opacity: .85; margin-top: 4px; }
+  .cal { margin: 40px auto 0; width: min(340px, 100%); border: 1px solid rgba(215, 202, 183, .35); padding: 22px 18px; background: rgba(0, 0, 0, .12); }
+  .cal .month { font-family: var(--display); font-size: 28px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 18px; }
+  .grid .h { font-size: 14px; opacity: .6; padding-bottom: 6px; }
+  .grid .d { height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .grid .d.on { background: var(--pink); color: var(--earth); font-weight: 600; position: relative; animation: beat 2.2s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(133, 56, 62, .8); } 50% { box-shadow: 0 0 0 12px rgba(133, 56, 62, 0); } }
+  .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 44px auto 0; max-width: 460px; }
+  .tile { background: var(--burgundy); border: 1px solid rgba(215, 202, 183, .25); padding: 16px 4px 12px; border-radius: 6px; }
+  .tile b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 44px); line-height: 1.1; }
+  .tile b.flip { animation: flip .5s ease; }
+  @keyframes flip { 0% { transform: rotateX(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .tile small { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+  .btn {
+    display: inline-block; margin-top: 36px; padding: 13px 30px; text-decoration: none;
+    border: 1px solid currentColor; color: inherit; font-family: inherit; font-size: 18px;
+    letter-spacing: .08em; transition: background .3s, color .3s;
+  }
+  #date .btn:hover { background: var(--earth); color: var(--kelp); }
+  .done { font-size: 26px; font-style: italic; margin-top: 44px; }
+</style>
+<section id="date">
+  <div class="wrap">
+    <div class="kicker rise" data-i="date_kicker">Save the date</div>
+    <h2 class="rise" data-i="date_title">Saturday, 2 January 2027</h2>
+    <div class="big-time rise" id="timeLine"></div>
+    <div class="divider rise"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 10 7-4 1-7 3-10 13-3-10-6-12-10-13 4-1 7-3 10-7z"/></svg></div>
+    <div class="cal rise">
+      <div class="month" id="monthName"></div>
+      <div class="grid" id="calGrid"></div>
+    </div>
+    <div class="count rise" id="count">
+      <div class="tile"><b id="cd-d">00</b><small data-i="days">Days</small></div>
+      <div class="tile"><b id="cd-h">00</b><small data-i="hours">Hours</small></div>
+      <div class="tile"><b id="cd-m">00</b><small data-i="minutes">Minutes</small></div>
+      <div class="tile"><b id="cd-s">00</b><small data-i="seconds">Seconds</small></div>
+    </div>
+    <div class="done" id="done" hidden data-i="done">The celebration has begun</div>
+    <a class="btn rise" id="gcal" target="_blank" rel="noopener" href="#" data-i="cal_btn">Add to Google Calendar</a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<style>
+  #place { background: var(--earth); }
+  .venue-card { margin: 30px auto 0; max-width: 460px; padding: 44px 24px; border: 1px solid var(--pink); position: relative; }
+  .venue-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(133, 56, 62, .35); pointer-events: none; }
+  .venue-card .v1 { font-family: var(--display); font-size: clamp(34px, 8vw, 46px); line-height: 1.15; }
+  .venue-card .v2 { font-size: 22px; font-style: italic; margin-top: 8px; color: var(--kelp); }
+  #place .btn { color: var(--earth); background: var(--pink); border-color: var(--pink); }
+  #place .btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
+</style>
+<section id="place">
+  <div class="wrap">
+    <div class="kicker rise" data-i="loc_kicker">The venue</div>
+    <div class="divider rise"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 10 7-4 1-7 3-10 13-3-10-6-12-10-13 4-1 7-3 10-7z"/></svg></div>
+    <div class="venue-card rise">
+      <div class="v1" data-i="loc_name">El Maleka Hall</div>
+      <div class="v2" data-i="loc_sub">Artillery Officers' House</div>
+      <a class="btn" href="https://maps.app.goo.gl/eSbhYJu5CetKh3MT6" target="_blank" rel="noopener" data-i="dir_btn">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP: on hold until the couple confirm how replies should be received -->
+
+<!-- CLOSING -->
+<style>
+  #closing { background: radial-gradient(ellipse at 50% 100%, #5a1620 0%, var(--burgundy) 70%); color: var(--earth); padding: 110px 24px 90px; }
+  #closing .with { font-size: 24px; font-style: italic; }
+  #closing .sign { font-family: var(--display); font-size: clamp(44px, 11vw, 70px); margin-top: 14px; line-height: 1.1; }
+  #closing .divider { color: #c98a90; }
+</style>
+<section id="closing">
+  <div class="wrap">
+    <div class="with rise" data-i="closing">We cannot wait to celebrate with you</div>
+    <div class="divider rise"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 10 7-4 1-7 3-10 13-3-10-6-12-10-13 4-1 7-3 10-7z"/></svg></div>
+    <div class="sign rise" id="sign"></div>
+  </div>
+</section>
+
+<script>
+  var text = {
+    en: {
+      hero_kicker: "Wedding Invitation",
+      hero_sub: "are getting married",
+      scroll: "Scroll",
+      invite_kicker: "Together with joy in our hearts",
+      invite_text: "We invite you to celebrate the beginning of our forever. Your presence will make our day complete.",
+      date_kicker: "Save the date",
+      date_title: "Saturday, 2 January 2027",
+      time: "6:00 PM, Cairo time",
+      month: "January 2027",
+      days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+      done: "The celebration has begun",
+      cal_btn: "Add to Google Calendar",
+      loc_kicker: "The venue",
+      loc_name: "El Maleka Hall",
+      loc_sub: "Artillery Officers' House",
+      dir_btn: "Get directions",
+      closing: "We cannot wait to celebrate with you",
+      n1: "Ahmed", n2: "Aya", and: "&",
+      heroDate: "2 \u00b7 1 \u00b7 2027",
+      toggle: "العربية",
+      weekdays: ["S", "M", "T", "W", "T", "F", "S"]
+    },
+    ar: {
+      hero_kicker: "دعوة زفاف",
+      hero_sub: "يحتفلان بزفافهما",
+      scroll: "مرر للأسفل",
+      invite_kicker: "بقلوب مليئة بالفرح",
+      invite_text: "يسعدنا أن ندعوكم لمشاركتنا بداية رحلتنا معًا، فحضوركم يكمّل فرحتنا.",
+      date_kicker: "احفظوا الموعد",
+      date_title: "السبت، ٢ يناير ٢٠٢٧",
+      time: "الساعة السادسة مساءً بتوقيت القاهرة",
+      month: "يناير ٢٠٢٧",
+      days: "يوم", hours: "ساعة", minutes: "دقيقة", seconds: "ثانية",
+      done: "بدأ الاحتفال",
+      cal_btn: "أضف إلى تقويم جوجل",
+      loc_kicker: "مكان الحفل",
+      loc_name: "قاعة الملكة",
+      loc_sub: "دار ضباط المدفعية",
+      dir_btn: "الموقع",
+      closing: "بانتظاركم لنحتفل معًا",
+      n1: "أحمد", n2: "آية", and: "و",
+      heroDate: "٢ يناير ٢٠٢٧",
+      toggle: "English",
+      weekdays: ["ح", "ن", "ث", "ر", "خ", "ج", "س"]
+    }
+  };
+
+  var lang = "en";
+  var eventTime = Date.UTC(2027, 0, 2, 16, 0, 0); // 6:00 PM Cairo time (UTC+2) on 2 Jan 2027
+
+  // numbers in Arabic digits when the page is in Arabic
+  function num(n, pad) {
+    var s = String(n);
+    if (pad) s = s.padStart(2, "0");
+    if (lang === "ar") s = s.replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+    return s;
+  }
+
+  // names: English letters appear one by one. Arabic letters must stay joined, so the whole word appears at once.
+  function writeName(el, word, delay) {
+    el.innerHTML = "";
+    var pieces = lang === "ar" ? [word] : word.split("");
+    pieces.forEach(function (ch, i) {
+      var s = document.createElement("span");
+      s.textContent = ch;
+      s.style.animationDelay = (delay + i * 0.12) + "s";
+      el.appendChild(s);
+    });
+  }
+
+  function drawCalendar() {
+    var t = text[lang];
+    var grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    t.weekdays.forEach(function (w) {
+      var h = document.createElement("div");
+      h.className = "h";
+      h.textContent = w;
+      grid.appendChild(h);
+    });
+    var firstDay = new Date(Date.UTC(2027, 0, 1)).getUTCDay(); // 5 = Friday
+    for (var i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
+    for (var d = 1; d <= 31; d++) {
+      var c = document.createElement("div");
+      c.className = "d" + (d === 2 ? " on" : "");
+      c.textContent = num(d);
+      grid.appendChild(c);
+    }
+    document.getElementById("monthName").textContent = t.month;
+  }
+
+  // countdown
+  var last = {};
+  function setTile(id, value) {
+    var el = document.getElementById(id);
+    if (last[id] !== value) {
+      el.textContent = num(value, true);
+      el.classList.remove("flip");
+      void el.offsetWidth;
+      el.classList.add("flip");
+      last[id] = value;
+    }
+  }
+  function tick() {
+    var diff = eventTime - Date.now();
+    var count = document.getElementById("count");
+    var done = document.getElementById("done");
+    if (diff <= 0) {
+      count.hidden = true;
+      done.hidden = false;
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    setTile("cd-d", Math.floor(s / 86400));
+    setTile("cd-h", Math.floor(s % 86400 / 3600));
+    setTile("cd-m", Math.floor(s % 3600 / 60));
+    setTile("cd-s", s % 60);
+  }
+
+  // Google Calendar link (3 hour event: 6 PM to 9 PM Cairo time)
+  document.getElementById("gcal").href =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent("Ahmed & Aya's Wedding") +
+    "&dates=20270102T160000Z/20270102T190000Z" +
+    "&details=" + encodeURIComponent("Wedding celebration of Ahmed & Aya") +
+    "&location=" + encodeURIComponent("El Maleka Hall, Artillery Officers' House, Cairo");
+
+  // switch language
+  function setLang(l) {
+    lang = l;
+    var t = text[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("ar", l === "ar");
+    document.querySelectorAll("[data-i]").forEach(function (el) {
+      el.textContent = t[el.getAttribute("data-i")];
+    });
+    var both = t.n1 + " " + t.and + " " + t.n2;
+    document.getElementById("lang").textContent = t.toggle;
+    document.getElementById("heroDate").textContent = t.heroDate;
+    document.getElementById("timeLine").textContent = t.time;
+    document.getElementById("amp").textContent = t.and;
+    document.getElementById("caption").textContent = both;
+    document.getElementById("sign").textContent = both;
+    document.title = both + (l === "ar" ? " | دعوة زفاف" : " | Wedding Invitation");
+    writeName(document.getElementById("n1"), t.n1, 0.3);
+    writeName(document.getElementById("n2"), t.n2, 0.3 + (l === "ar" ? 0.6 : t.n1.length * 0.12 + 0.3));
+    drawCalendar();
+    last = {};
+    tick();
+  }
+  document.getElementById("lang").addEventListener("click", function () {
+    setLang(lang === "en" ? "ar" : "en");
+  });
+
+  // reveal on scroll
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll(".rise").forEach(function (el) { seen.observe(el); });
+  seen.observe(document.getElementById("arch"));
+
+  setLang("en");
+  setInterval(tick, 1000);
+
+  // ---------- falling leaves in the hero ----------
+  (function () {
+    var canvas = document.getElementById("leaves");
+    var ctx = canvas.getContext("2d");
+    var colors = ["#85383E", "#71774B", "#D7CAB7", "#a24a50", "#8f6a3f"];
+    var leaves = [];
+    var w, h;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function size() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    function make(startAnywhere) {
+      return {
+        x: Math.random() * w,
+        y: startAnywhere ? Math.random() * h : -20,
+        s: 8 + Math.random() * 14,
+        vy: 0.4 + Math.random() * 0.9,
+        sway: 0.5 + Math.random() * 1.2,
+        phase: Math.random() * 6.28,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.03,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        a: 0.35 + Math.random() * 0.5
+      };
+    }
+    function drawLeaf(l) {
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      ctx.rotate(l.rot);
+      ctx.globalAlpha = l.a;
+      ctx.fillStyle = l.c;
+      ctx.beginPath();
+      ctx.moveTo(0, -l.s);
+      ctx.bezierCurveTo(l.s * 0.9, -l.s * 0.4, l.s * 0.7, l.s * 0.6, 0, l.s);
+      ctx.bezierCurveTo(-l.s * 0.7, l.s * 0.6, -l.s * 0.9, -l.s * 0.4, 0, -l.s);
+      ctx.fill();
+      ctx.restore();
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      leaves.forEach(function (l, i) {
+        l.phase += 0.015;
+        l.y += l.vy;
+        l.x += Math.sin(l.phase) * l.sway;
+        l.rot += l.vr;
+        if (l.y > h + 30) leaves[i] = make(false);
+        drawLeaf(l);
+      });
+      requestAnimationFrame(frame);
+    }
+    size();
+    window.addEventListener("resize", size);
+    var count = w < 600 ? 22 : 40;
+    for (var i = 0; i < count; i++) leaves.push(make(true));
+    if (reduce) { leaves.forEach(drawLeaf); } else { frame(); }
+  })();
+
+</script>
+</body>
+</html>
