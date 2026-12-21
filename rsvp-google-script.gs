@@ -1,4 +1,4 @@
-/**
+ /**
  * RSVP backend for the wedding invitation.
  * Keeps two tabs in the Google Sheet it is attached to:
  *   "Coming"      - guests who will come
@@ -6,7 +6,7 @@
  * A guest who answers again (same name, any capitals/extra spaces) is moved to the
  * tab of their new answer, so nobody appears in both lists.
  *
- * SETUP (done once, from the BRIDE'S Google account, because that account will own the data):
+ * SETUP (done once, from the Google account that will OWN the sheet; share the sheet with the bride as Editor afterwards):
  *  1. Go to sheets.google.com and create a blank spreadsheet, e.g. "Wedding RSVP".
  *  2. Menu: Extensions > Apps Script. Delete the sample code and paste this whole file. Save.
  *  3. Click Deploy > New deployment. Click the gear > "Web app".
