@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A bilingual (English and Arabic) single-page digital wedding invitation for Ahmed and Aya. It has falling autumn leaves, a couple photo that is revealed by opening curtains, a January 2027 calendar, a live countdown, an add-to-calendar button and a directions button. Styled in burgundy, olive and warm earth tones like an autumn forest.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Italiana&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Italiana&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --earth: #D7CAB7;
@@ -214,7 +214,51 @@
   </div>
 </section>
 
-<!-- RSVP: on hold until the couple confirm how replies should be received -->
+<!-- RSVP -->
+<style>
+  #rsvp { background: var(--kelp); color: var(--earth); }
+  #rsvp h2 { color: var(--earth); }
+  #rsvp .divider { color: #c98a90; }
+  .rsvp-form { margin: 30px auto 0; max-width: 420px; }
+  #rsvpName {
+    width: 100%; padding: 14px 16px; font-family: inherit; font-size: 20px; text-align: center;
+    background: rgba(0, 0, 0, .18); color: var(--earth);
+    border: 1px solid rgba(215, 202, 183, .5); border-radius: 4px;
+  }
+  #rsvpName::placeholder { color: rgba(215, 202, 183, .6); }
+  #rsvpName:focus { outline: 2px solid var(--earth); outline-offset: 2px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .choice { position: relative; display: block; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .choice span {
+    display: block; padding: 14px 8px; border: 1px solid rgba(215, 202, 183, .5); border-radius: 4px;
+    font-size: 19px; transition: background .25s, color .25s;
+  }
+  .choice:hover span { background: rgba(215, 202, 183, .12); }
+  .choice input:checked + span { background: var(--earth); color: var(--kelp); border-color: var(--earth); }
+  .choice input:focus-visible + span { outline: 2px solid var(--earth); outline-offset: 2px; }
+  #rsvp .btn { background: var(--pink); border-color: var(--pink); color: var(--earth); cursor: pointer; margin-top: 22px; }
+  #rsvp .btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
+  #rsvp .btn:disabled { opacity: .6; cursor: wait; }
+  #rsvpMsg { margin-top: 20px; min-height: 30px; font-size: 21px; font-weight: 600; }
+  #rsvpMsg.err { color: #f0b3b8; }
+</style>
+<section id="rsvp">
+  <div class="wrap">
+    <div class="kicker rise" data-i="rsvp_kicker">Kindly reply</div>
+    <h2 class="rise" data-i="rsvp_title">Will you join us?</h2>
+    <div class="divider rise"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 10 7-4 1-7 3-10 13-3-10-6-12-10-13 4-1 7-3 10-7z"/></svg></div>
+    <form class="rsvp-form rise" id="rsvpForm" novalidate>
+      <input id="rsvpName" type="text" maxlength="80" dir="auto" autocomplete="name" data-ph="rsvp_ph">
+      <div class="choices">
+        <label class="choice"><input type="radio" name="rsvp" value="coming"><span data-i="rsvp_yes">I will come</span></label>
+        <label class="choice"><input type="radio" name="rsvp" value="not_coming"><span data-i="rsvp_no">I can't come</span></label>
+      </div>
+      <button class="btn" id="rsvpSend" type="submit" data-i="rsvp_send">Send reply</button>
+      <div id="rsvpMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
 
 <!-- CLOSING -->
 <style>
@@ -251,6 +295,20 @@
       loc_sub: "Artillery Officers' House",
       dir_btn: "Get directions",
       closing: "We cannot wait to celebrate with you",
+      rsvp_kicker: "Kindly reply",
+      rsvp_title: "Will you join us?",
+      rsvp_ph: "Write your full name",
+      rsvp_yes: "I will come",
+      rsvp_no: "I can't come",
+      rsvp_send: "Send reply",
+      rsvp_sending: "Sending...",
+      m_yes: "Thank you, {n}! We can't wait to see you.",
+      m_no: "Thank you for letting us know, {n}. You will be missed.",
+      m_changed_yes: "Wonderful, {n}! Your reply is updated: you are coming.",
+      m_changed_no: "Thank you, {n}. Your reply is updated: you can't come.",
+      m_name: "Please write your name.",
+      m_choice: "Please choose one option.",
+      m_fail: "Something went wrong. Please try again.",
       n1: "Ahmed", n2: "Aya", and: "&",
       heroDate: "2 \u00b7 1 \u00b7 2027",
       toggle: "العربية",
@@ -274,6 +332,20 @@
       loc_sub: "دار ضباط المدفعية",
       dir_btn: "الموقع",
       closing: "بانتظاركم لنحتفل معًا",
+      rsvp_kicker: "برجاء الرد",
+      rsvp_title: "هل ستشاركوننا فرحتنا؟",
+      rsvp_ph: "اكتب اسمك الكامل",
+      rsvp_yes: "سأحضر",
+      rsvp_no: "لن أتمكن من الحضور",
+      rsvp_send: "إرسال الرد",
+      rsvp_sending: "جارٍ الإرسال...",
+      m_yes: "شكرًا {n}! بانتظارك بكل حب.",
+      m_no: "شكرًا لإخبارنا يا {n}، ستفتقدك قلوبنا.",
+      m_changed_yes: "يا للسعادة يا {n}! تم تحديث ردك: سوف تحضر.",
+      m_changed_no: "شكرًا يا {n}. تم تحديث ردك: لن تتمكن من الحضور.",
+      m_name: "من فضلك اكتب اسمك.",
+      m_choice: "من فضلك اختر أحد الخيارين.",
+      m_fail: "حدث خطأ، من فضلك حاول مرة أخرى.",
       n1: "أحمد", n2: "آية", and: "و",
       heroDate: "٢ يناير ٢٠٢٧",
       toggle: "English",
@@ -371,6 +443,10 @@
     document.querySelectorAll("[data-i]").forEach(function (el) {
       el.textContent = t[el.getAttribute("data-i")];
     });
+    document.querySelectorAll("[data-ph]").forEach(function (el) {
+      el.placeholder = t[el.getAttribute("data-ph")];
+    });
+    renderMsg();
     var both = t.n1 + " " + t.and + " " + t.n2;
     document.getElementById("lang").textContent = t.toggle;
     document.getElementById("heroDate").textContent = t.heroDate;
@@ -387,6 +463,48 @@
   }
   document.getElementById("lang").addEventListener("click", function () {
     setLang(lang === "en" ? "ar" : "en");
+  });
+
+  // ---------- RSVP ----------
+  // Paste the Google Apps Script "Web app" URL here (see rsvp-google-script.gs for the steps).
+  var RSVP_URL = "PASTE_WEB_APP_URL_HERE";
+
+  var lastMsg = null; // {key, name, err}
+  function renderMsg() {
+    var box = document.getElementById("rsvpMsg");
+    if (!lastMsg) { box.textContent = ""; box.className = ""; return; }
+    box.textContent = text[lang][lastMsg.key].replace("{n}", lastMsg.name || "");
+    box.className = lastMsg.err ? "err" : "";
+  }
+  function showMsg(key, name, err) { lastMsg = { key: key, name: name, err: !!err }; renderMsg(); }
+
+  document.getElementById("rsvpForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("rsvpName").value.replace(/\s+/g, " ").trim();
+    var pick = document.querySelector('input[name="rsvp"]:checked');
+    if (!name) { showMsg("m_name", "", true); return; }
+    if (!pick) { showMsg("m_choice", "", true); return; }
+    var status = pick.value;
+    var btn = document.getElementById("rsvpSend");
+    if (RSVP_URL.indexOf("http") !== 0) { console.warn("RSVP_URL is not set yet"); showMsg("m_fail", "", true); return; }
+    btn.disabled = true;
+    btn.textContent = text[lang].rsvp_sending;
+    fetch(RSVP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams({ name: name, status: status })
+    }).then(function () {
+      var prev = null;
+      try { prev = JSON.parse(localStorage.getItem("rsvp") || "null"); } catch (e) {}
+      var changed = prev && prev.name.toLowerCase() === name.toLowerCase() && prev.status !== status;
+      try { localStorage.setItem("rsvp", JSON.stringify({ name: name, status: status })); } catch (e) {}
+      showMsg((changed ? "m_changed_" : "m_") + (status === "coming" ? "yes" : "no"), name, false);
+    }).catch(function () {
+      showMsg("m_fail", "", true);
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = text[lang].rsvp_send;
+    });
   });
 
   // reveal on scroll
@@ -464,5 +582,22 @@
   })();
 
 </script>
+
+<!-- BOLDER TEXT: keep this block last so it wins over the section styles above -->
+<style>
+  body { font-weight: 500; }
+  .kicker { font-weight: 700; opacity: .95; }
+  .hero-sub, #invite .text, .venue-card .v2, #closing .with, .big-time, .done { font-weight: 600; opacity: 1; }
+  .hero-date, .big-date { font-weight: 700; }
+  .btn, #lang, .tile small { font-weight: 700; }
+  .scroll-cue { font-weight: 700; opacity: .9; }
+  /* Italiana has a single weight, so a light outline thickens it; Arabic fonts get real bold instead */
+  .names .n, h2, .venue-card .v1, #closing .sign, .caption, .cal .month, .tile b { font-weight: 700; -webkit-text-stroke: .8px currentColor; }
+  .names .n { -webkit-text-stroke: 1.6px currentColor; }
+  .names .amp { font-weight: 700; }
+  .grid .d.on { font-weight: 700; }
+  body.ar .names .n, body.ar h2, body.ar .venue-card .v1, body.ar #closing .sign,
+  body.ar .caption, body.ar .cal .month, body.ar .tile b { -webkit-text-stroke: 0; font-weight: 700; }
+</style>
 </body>
 </html>
